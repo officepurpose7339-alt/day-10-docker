@@ -10,5 +10,7 @@ public interface EmployeeService {
 
     EmployeeResponseDTO getEmployeeByIdMapStruct(Long id);
 
+    String deleteEmployee(Long id);
+
     Page<EmployeeResponseDTO> getEmployees(String department, int page, int size, String sortBy, String direction);
 }

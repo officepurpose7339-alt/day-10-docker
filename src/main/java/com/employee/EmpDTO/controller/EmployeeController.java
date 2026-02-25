@@ -28,4 +28,9 @@ public class EmployeeController {
     public Page<EmployeeResponseDTO> getEmployees(@RequestParam(required = false) String department, @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "5") int size, @RequestParam(defaultValue = "id") String sortBy, @RequestParam(defaultValue = "asc") String direction) {
         return employeeService.getEmployees(department, page, size, sortBy, direction);
     }
+
+    @DeleteMapping("/emp/{id}")
+    public String deleteEmployee(@PathVariable Long id) {
+        return employeeService.deleteEmployee(id);
+    }
 }
