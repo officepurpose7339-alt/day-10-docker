@@ -10,6 +10,8 @@ import com.employee.EmpDTO.repository.DepartmentRepository;
 import com.employee.EmpDTO.repository.EmployeeRepository;
 import com.employee.EmpDTO.service.EmployeeService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 
@@ -42,6 +44,7 @@ public class EmployeeServiceImpl implements EmployeeService {
         return "Success";
     }
 
+    @Cacheable("employees")
     public EmployeeResponseDTO getEmployeeByIdMapStruct(Long id) {
 
         Employee employee = employeeRepository.findById(id).orElseThrow(() -> new EmployeeNotFoundException("Employee not found with id: " + id));
@@ -49,6 +52,7 @@ public class EmployeeServiceImpl implements EmployeeService {
         return mapStruct.toDto(employee);
     }
 
+    @CacheEvict(value = "employees", allEntries = true)
     public String deleteEmployee(Long id)
     {
         if(employeeRepository.existsById(id))
@@ -62,6 +66,7 @@ public class EmployeeServiceImpl implements EmployeeService {
         }
     }
 
+    @Cacheable("employees")
     public Page<EmployeeResponseDTO> getEmployees(String department, int page, int size, String sortBy, String direction) {
 
         Sort sort = direction.equalsIgnoreCase("desc") ? Sort.by(sortBy).descending() : Sort.by(sortBy).ascending();
