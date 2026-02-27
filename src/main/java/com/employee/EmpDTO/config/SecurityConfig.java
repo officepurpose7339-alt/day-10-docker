@@ -29,6 +29,11 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.DELETE, "/emp/**")
                         .hasRole("ADMIN")
 
+                        .requestMatchers(HttpMethod.POST, "/emp/{id}/upload-resume")
+                        .hasAnyRole("USER","ADMIN")
+
+                        .requestMatchers(HttpMethod.GET, "/emp/{id}/download-resume")
+                        .hasAnyRole("USER", "ADMIN")
                         .anyRequest().authenticated()
                 )
                 .httpBasic();
